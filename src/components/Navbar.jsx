@@ -57,10 +57,23 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Menú móvil: se cierra con Escape y no deja desplazar la página de fondo
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMobileOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const handleClick = (e, target) => {
     e.preventDefault();
     setMobileOpen(false);
-    document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(target)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   };
 
   // Mueve el brillo a donde está el cursor sin re-renderizar
@@ -106,6 +119,7 @@ const Navbar = () => {
       <motion.nav
         animate={{ y: hidden ? "-150%" : "0%" }}
         transition={{ duration: 0.3, ease: "easeOut" }}
+        aria-label="Main"
         className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4"
       >
         <div
@@ -118,7 +132,7 @@ const Navbar = () => {
             onClick={(e) => handleClick(e, "#hero")}
             className="text-neutral-100"
           >
-            <span className="text-neutral-500">~/</span>sebastian
+            <span aria-hidden="true" className="text-neutral-500">~/</span>sebastian
           </a>
 
           <ul className="hidden items-center gap-8 md:flex">
@@ -127,6 +141,7 @@ const Navbar = () => {
                 <a
                   href={item.href}
                   onClick={(e) => handleClick(e, item.href)}
+                  aria-current={active === item.href ? "location" : undefined}
                   className={`relative transition-colors hover:text-neutral-100 ${
                     active === item.href ? "text-neutral-100" : "text-neutral-400"
                   }`}
@@ -153,7 +168,8 @@ const Navbar = () => {
           <button
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="mr-3 text-neutral-100 md:hidden"
+            aria-expanded={mobileOpen}
+            className="mr-1 flex h-11 w-11 items-center justify-center rounded-full text-neutral-100 md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

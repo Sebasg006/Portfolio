@@ -8,12 +8,17 @@ import Cursor from "./components/Cursor";
 export default function App() {
   return (
     <div>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Cursor />
       <Navbar />
-      <Hero />
-      <CodeStage />
-      <About />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <About />
+        <CodeStage />
+        <Contact />
+      </main>
     </div>
   );
 }

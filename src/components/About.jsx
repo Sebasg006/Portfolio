@@ -49,13 +49,13 @@ function Skills() {
   return (
     <section ref={ref} aria-label="Skills" className="overflow-hidden py-24">
       <div className="mx-auto mb-10 w-full max-w-5xl px-6">
-        <SectionLabel index="02">stack</SectionLabel>
+        <SectionLabel index="05">stack</SectionLabel>
       </div>
       {skillRows.map((row, i) => (
         <motion.ul
           key={i}
           style={{ x: i === 0 ? xLeft : xRight }}
-          className="flex gap-12 whitespace-nowrap py-3 text-5xl font-semibold tracking-tight text-neutral-800 md:text-7xl"
+          className="flex gap-12 whitespace-nowrap py-3 text-5xl font-semibold tracking-tight text-neutral-500 md:text-7xl"
         >
           {row.map((skill) => (
             <li key={skill} className="transition-colors duration-300 hover:text-neutral-100">
@@ -71,7 +71,7 @@ function Skills() {
 export default function About() {
   return (
     <div>
-      <section id="about" className="mx-auto w-full max-w-5xl px-6 py-32 md:py-48">
+      <section id="about" className="mx-auto w-full max-w-5xl px-6 py-28 md:py-40">
         <SectionLabel index="01">about</SectionLabel>
         <ScrollText
           text={about}
@@ -79,20 +79,16 @@ export default function About() {
         />
       </section>
 
-      <Skills />
-
-      <Experience />
-
       <FeaturedWork />
 
       <section id="projects" className="mx-auto w-full max-w-5xl px-6 py-32">
-        <SectionLabel index="05">more projects</SectionLabel>
+        <SectionLabel index="03">more projects</SectionLabel>
         <ul className="border-t border-neutral-800">
           {projects.map((project, i) => (
             <li key={project.name}>
               <Reveal>
                 <div className="group grid grid-cols-[auto_1fr] items-baseline gap-6 border-b border-neutral-800 py-8 md:grid-cols-[auto_1fr_auto] md:gap-10">
-                  <span className="font-mono text-sm text-neutral-600">
+                  <span className="font-mono text-sm text-[#8f8f8f]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -104,8 +100,8 @@ export default function About() {
                     >
                       {project.name}
                     </a>
-                    <p className="mt-2 text-neutral-500">{project.description}</p>
-                    <p className="mt-3 font-mono text-xs text-neutral-600">{project.tags}</p>
+                    <p className="mt-2 text-neutral-400">{project.description}</p>
+                    <p className="mt-3 font-mono text-xs text-[#8f8f8f]">{project.tags}</p>
                   </div>
                   <div className="col-start-2 flex gap-6 font-mono text-sm md:col-start-auto">
                     {[
@@ -119,7 +115,7 @@ export default function About() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link inline-flex items-center gap-1 text-neutral-500 transition-colors hover:text-neutral-100"
+                          className="group/link inline-flex items-center gap-1 text-neutral-400 transition-colors hover:text-neutral-100"
                         >
                           {link.label}
                           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -132,6 +128,10 @@ export default function About() {
           ))}
         </ul>
       </section>
+
+      <Experience />
+
+      <Skills />
     </div>
   );
 }

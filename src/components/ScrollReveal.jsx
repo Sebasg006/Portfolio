@@ -56,7 +56,7 @@ export function Reveal({ children, className = "" }) {
 // Etiqueta pequeña de sección, ej. "01 / about"
 export function SectionLabel({ index, children }) {
   return (
-    <p className="mb-10 font-mono text-sm text-neutral-500">
+    <p className="mb-10 font-mono text-sm text-neutral-400">
       <span className="text-emerald-400">{index}</span> / {children}
     </p>
   );

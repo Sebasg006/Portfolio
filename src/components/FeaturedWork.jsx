@@ -3,11 +3,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, SectionLabel } from "./ScrollReveal";
 import logo from "../assets/coatrack/logo.svg";
-import trainer from "../assets/coatrack/trainer.jpg";
-import screenClientes from "../assets/coatrack/screen-clientes.png";
-import screenEntrenar from "../assets/coatrack/screen-entrenar.png";
-import screenProgreso from "../assets/coatrack/screen-progreso.png";
-import screenDetalle from "../assets/coatrack/screen-detalle.png";
+import trainer from "../assets/coatrack/trainer.webp";
+import screenClientes from "../assets/coatrack/screen-clientes.webp";
+import screenEntrenar from "../assets/coatrack/screen-entrenar.webp";
+import screenProgreso from "../assets/coatrack/screen-progreso.webp";
+import screenDetalle from "../assets/coatrack/screen-detalle.webp";
 
 const meta = [
   { label: "Role", value: "Product design & full-stack development" },
@@ -15,6 +15,14 @@ const meta = [
   { label: "Platform", value: "Android" },
   { label: "Status", value: "Coming soon to Google Play" },
   { label: "Website", value: "coatrack.sebasg.com", href: "https://coatrack.sebasg.com" },
+];
+
+// Datos concretos del producto (lo que ya hace la app)
+const highlights = [
+  { value: "374", label: "exercises in the built-in catalog" },
+  { value: "4", label: "skinfold formulas for body fat" },
+  { value: "Offline", label: "sessions and measurements sync later" },
+  { value: "PDF", label: "progress reports ready to share" },
 ];
 
 // Marco de teléfono hecho en CSS alrededor de una captura
@@ -26,6 +34,8 @@ function Phone({ src, alt, className = "" }) {
       <img
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full rounded-[2rem] object-cover object-top"
       />
     </div>
@@ -51,7 +61,7 @@ function PhoneStage() {
   const captionOpacity = useTransform(scrollYProgress, [0.65, 0.8], [0, 1]);
 
   return (
-    <div ref={ref} className="relative h-[260vh]">
+    <div ref={ref} className="relative h-[200vh]">
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
         <div className="relative w-36 sm:w-48 md:w-64">
           <motion.div
@@ -73,7 +83,7 @@ function PhoneStage() {
 
         <motion.ul
           style={{ opacity: captionOpacity }}
-          className="mt-10 grid w-full max-w-3xl grid-cols-3 px-6 text-center font-mono text-xs text-neutral-500 md:text-sm"
+          className="mt-10 grid w-full max-w-3xl grid-cols-3 px-6 text-center font-mono text-xs text-neutral-400 md:text-sm"
         >
           <li>live sessions</li>
           <li className="text-neutral-200">clients</li>
@@ -88,7 +98,7 @@ export default function FeaturedWork() {
   return (
     <section id="work" aria-label="Selected work">
       <div className="mx-auto w-full max-w-5xl px-6 pt-32">
-        <SectionLabel index="04">selected work</SectionLabel>
+        <SectionLabel index="02">selected work</SectionLabel>
 
         <Reveal>
           <div className="flex items-center gap-4 md:gap-6">
@@ -120,7 +130,7 @@ export default function FeaturedWork() {
             <dl className="divide-y divide-neutral-800 border-y border-neutral-800">
               {meta.map((item) => (
                 <div key={item.label} className="flex justify-between gap-6 py-3 text-sm">
-                  <dt className="font-mono text-neutral-500">{item.label}</dt>
+                  <dt className="font-mono text-neutral-400">{item.label}</dt>
                   <dd className="text-right text-neutral-200">
                     {item.href ? (
                       <a
@@ -140,6 +150,17 @@ export default function FeaturedWork() {
             </dl>
           </Reveal>
         </div>
+
+        <Reveal>
+          <ul className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-neutral-800 pt-10 md:grid-cols-4">
+            {highlights.map((h) => (
+              <li key={h.value}>
+                <p className="text-4xl font-semibold tracking-tight text-neutral-50 md:text-5xl">{h.value}</p>
+                <p className="mt-2 text-sm text-neutral-400">{h.label}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
 
       <PhoneStage />
@@ -151,6 +172,8 @@ export default function FeaturedWork() {
             <img
               src={trainer}
               alt="Personal trainer coaching a client on an air bike"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -176,6 +199,8 @@ export default function FeaturedWork() {
             <img
               src={screenDetalle}
               alt="Coatrack client measurements screen"
+              loading="lazy"
+              decoding="async"
               className="absolute left-1/2 top-8 w-[75%] -translate-x-1/2 rounded-2xl"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-neutral-950 via-neutral-950/90 to-transparent p-6 pt-16">

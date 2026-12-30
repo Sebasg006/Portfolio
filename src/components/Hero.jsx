@@ -5,14 +5,20 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Word } from "./ScrollReveal";
 
 const links = [
   { label: "github", href: "https://github.com/Sebasg006" },
   { label: "linkedin", href: "https://www.linkedin.com/in/sebastian-giraldo-638775307/" },
-  { label: "email", href: "mailto:sebastian@sebasg.com" },
+  { label: "résumé", href: "/Sebastian_Giraldo_CV.pdf" },
 ];
+
+const scrollToWork = (e) => {
+  e.preventDefault();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector("#work")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+};
 
 const statement =
   "I build web and mobile apps with React, React Native, Node and Postgres, from the first sketch to production.";
@@ -29,44 +35,59 @@ function Intro() {
     <>
       <motion.p
         {...fadeUp(0)}
-        className="mb-8 flex items-center gap-2 font-mono text-sm text-neutral-500"
+        className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm text-neutral-400"
       >
         <span className="h-2 w-2 rounded-full bg-emerald-400" />
         Medellín, Colombia
+        <span className="text-neutral-600">·</span>
+        <span className="text-neutral-200">
+          available for projects
+          <span className="cursor-blink text-emerald-400">_</span>
+        </span>
       </motion.p>
 
       <motion.h1
         {...fadeUp(0.05)}
-        className="text-5xl font-semibold tracking-tight text-neutral-50 md:text-7xl"
+        className="text-5xl font-semibold leading-[1.02] tracking-tight text-neutral-50 sm:text-6xl md:text-8xl"
       >
         Sebastián Giraldo
       </motion.h1>
 
       <motion.p
         {...fadeUp(0.1)}
-        className="mt-3 text-2xl text-neutral-400 md:text-3xl"
+        className="mt-4 text-2xl text-neutral-400 md:text-4xl"
       >
         Full stack developer
       </motion.p>
 
-      <motion.p
-        {...fadeUp(0.2)}
-        className="mt-10 font-mono text-sm text-neutral-300"
-      >
-        <span className="text-emerald-400">&gt;</span> available for projects
-        <span className="cursor-blink text-emerald-400">_</span>
-      </motion.p>
+      <motion.div {...fadeUp(0.2)} className="mt-10 flex flex-wrap items-center gap-3">
+        <a
+          href="mailto:sebastian@sebasg.com"
+          className="group inline-flex h-12 items-center gap-2 rounded-full bg-neutral-100 px-6 font-medium text-neutral-950 transition-colors hover:bg-emerald-400"
+        >
+          Let's talk
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+        <a
+          href="#work"
+          onClick={scrollToWork}
+          className="group inline-flex h-12 items-center gap-2 rounded-full border border-neutral-700 px-6 font-medium text-neutral-100 transition-colors hover:border-neutral-400"
+        >
+          See my work
+          <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+        </a>
+      </motion.div>
 
       <motion.ul
         {...fadeUp(0.25)}
-        className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm"
+        className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm"
       >
         {links.map((link) => (
           <li key={link.label}>
             <a
               href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
-              rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-1 text-neutral-400 transition-colors hover:text-neutral-50"
             >
               {link.label}
@@ -113,7 +134,7 @@ export default function Hero() {
   }
 
   return (
-    <section ref={ref} id="hero" className="relative h-[260vh]">
+    <section ref={ref} id="hero" className="relative h-[200vh]">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <motion.div
           style={{ opacity: introOpacity, scale: introScale, y: introY }}

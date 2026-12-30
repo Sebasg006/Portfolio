@@ -79,11 +79,16 @@ export default function CodeStage() {
   });
 
   // El código se escribe entre el 10% y el 85% del recorrido
-  const typedProgress = useTransform(scrollYProgress, [0.1, 0.85], [0, total]);
+  const typedProgress = useTransform(scrollYProgress, [0.04, 0.85], [0, total]);
   useMotionValueEvent(typedProgress, "change", (v) => setTyped(Math.round(v)));
 
-  const stageOpacity = useTransform(scrollYProgress, [0, 0.08], [0, 1]);
-  const stageScale = useTransform(scrollYProgress, [0, 0.08], [0.94, 1]);
+  // El editor aparece mientras la sección entra a la pantalla (sin dejar una pantalla vacía antes)
+  const { scrollYProgress: enter } = useScroll({
+    target: ref,
+    offset: ["start end", "start start"],
+  });
+  const stageOpacity = useTransform(enter, [0.35, 1], [0, 1]);
+  const stageScale = useTransform(enter, [0.35, 1], [0.94, 1]);
 
   const done = (step) => {
     const i = lines.findIndex((l) => l.step === step);
@@ -99,13 +104,13 @@ export default function CodeStage() {
   );
 
   return (
-    <section ref={ref} aria-label="Live build" className="relative h-[320vh]">
+    <section ref={ref} aria-label="Live build" className="relative h-[240vh]">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <motion.div
           style={{ opacity: stageOpacity, scale: stageScale }}
           className="mx-auto w-full max-w-6xl px-6"
         >
-          <p className="mb-8 flex items-center gap-2 font-mono text-sm text-neutral-500">
+          <p className="mb-8 flex items-center gap-2 font-mono text-sm text-neutral-400">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
             live build
           </p>
@@ -117,7 +122,7 @@ export default function CodeStage() {
                 <span className="h-3 w-3 rounded-full bg-neutral-700" />
                 <span className="h-3 w-3 rounded-full bg-neutral-700" />
                 <span className="h-3 w-3 rounded-full bg-neutral-700" />
-                <span className="ml-3 font-mono text-xs text-neutral-500">
+                <span className="ml-3 font-mono text-xs text-neutral-400">
                   ProfileCard.jsx
                 </span>
               </div>
@@ -142,7 +147,7 @@ export default function CodeStage() {
 
             {/* Vista previa */}
             <div className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/30">
-              <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 font-mono text-xs text-neutral-500">
+              <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-3 font-mono text-xs text-neutral-400">
                 <span>localhost:5173</span>
                 <span className={done("button") ? "text-emerald-400" : ""}>
                   {done("button") ? "● ready" : "○ compiling"}
@@ -164,7 +169,7 @@ export default function CodeStage() {
                     </h3>
                   </Piece>
                   <Piece show={done("role")}>
-                    <p className="mt-1 text-sm text-neutral-500">Full stack developer</p>
+                    <p className="mt-1 text-sm text-neutral-400">Full stack developer</p>
                   </Piece>
                   <Piece show={done("stack")}>
                     <ul className="mt-5 flex gap-2 font-mono text-xs">

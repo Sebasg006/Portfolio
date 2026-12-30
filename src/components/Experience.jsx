@@ -73,7 +73,7 @@ const education = {
 export default function Experience() {
   return (
     <section id="experience" className="mx-auto w-full max-w-5xl px-6 py-32">
-      <SectionLabel index="03">experience</SectionLabel>
+      <SectionLabel index="04">experience</SectionLabel>
 
       <ul className="border-t border-neutral-800">
         {jobs.map((job) => (
@@ -84,7 +84,7 @@ export default function Experience() {
                   <p className="text-2xl font-semibold tracking-tight text-neutral-100 md:text-3xl">
                     {job.company}
                   </p>
-                  <p className="mt-2 font-mono text-xs text-neutral-600">{job.meta}</p>
+                  <p className="mt-2 font-mono text-xs text-[#8f8f8f]">{job.meta}</p>
                 </div>
 
                 <div className="space-y-8 border-l border-neutral-800 pl-6">
@@ -98,12 +98,12 @@ export default function Experience() {
                             : "bg-neutral-700"
                         }`}
                       />
-                      <p className="font-mono text-xs text-neutral-500">{role.period}</p>
+                      <p className="font-mono text-xs text-neutral-400">{role.period}</p>
                       <h3 className="mt-1 text-xl font-semibold tracking-tight text-neutral-100 md:text-2xl">
                         {role.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-neutral-500">{role.description}</p>
-                      <p className="mt-3 font-mono text-xs text-neutral-600">{role.tags}</p>
+                      <p className="mt-2 max-w-2xl text-neutral-400">{role.description}</p>
+                      <p className="mt-3 font-mono text-xs text-[#8f8f8f]">{role.tags}</p>
                     </div>
                   ))}
                 </div>
@@ -115,10 +115,10 @@ export default function Experience() {
 
       <Reveal>
         <div className="mt-16 grid gap-2 md:grid-cols-[14rem_1fr] md:gap-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-neutral-600">education</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-[#8f8f8f]">education</p>
           <div>
             <p className="text-xl font-semibold tracking-tight text-neutral-100">{education.title}</p>
-            <p className="mt-1 text-neutral-500">
+            <p className="mt-1 text-neutral-400">
               {education.school} · <span className="font-mono text-xs">{education.period}</span>
             </p>
           </div>

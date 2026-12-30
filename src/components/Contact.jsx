@@ -1,6 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { Reveal, SectionLabel } from "./ScrollReveal";
 
 const socials = [
@@ -18,6 +18,18 @@ export default function Contact() {
   // El título crece hasta su tamaño final mientras entra la sección
   const scale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
+
+  // Copiar el correo con un toque
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("sebastian@sebasg.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* sin permiso de portapapeles: el enlace de correo sigue funcionando */
+    }
+  };
 
   return (
     <section
@@ -39,7 +51,7 @@ export default function Contact() {
 
         <Reveal className="mt-16">
           <p className="max-w-md text-lg text-neutral-400">
-            Have a project in mind or just want to say hi? My inbox is open.
+            Have a project in mind, a role to fill, or just want to say hi? My inbox is open.
           </p>
           <a
             href="mailto:sebastian@sebasg.com"
@@ -48,10 +60,38 @@ export default function Contact() {
             sebastian@sebasg.com
             <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-neutral-100 px-6 font-medium text-neutral-950 transition-colors hover:bg-emerald-400"
+            >
+              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+            </button>
+            <a
+              href="https://www.linkedin.com/in/sebastian-giraldo-638775307/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-neutral-700 px-6 font-medium text-neutral-100 transition-colors hover:border-neutral-400"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href="/Sebastian_Giraldo_CV.pdf"
+              download
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-neutral-700 px-6 font-medium text-neutral-100 transition-colors hover:border-neutral-400"
+            >
+              Download résumé
+              <Download className="h-4 w-4" />
+            </a>
+          </div>
         </Reveal>
       </div>
 
-      <footer className="mt-32 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-800 pt-6 font-mono text-sm text-neutral-500">
+      <footer className="mt-32 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-800 pt-6 font-mono text-sm text-neutral-400">
         <p>© {new Date().getFullYear()} Sebastián Giraldo</p>
         <ul className="flex gap-8">
           {socials.map((s) => (
