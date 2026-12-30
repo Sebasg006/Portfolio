@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "blog:new": "node blog/new.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
@@ -28,6 +29,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "gh-pages": "^6.3.0",
     "globals": "^16.4.0",
+    "marked": "^18.4.5",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "vite": "npm:rolldown-vite@7.1.12"

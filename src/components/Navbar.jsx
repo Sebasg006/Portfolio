@@ -43,6 +43,7 @@ const Navbar = () => {
   // Resalta la sección que se está viendo
   useEffect(() => {
     const sections = navItems
+      .filter((item) => item.href.startsWith("#"))
       .map((item) => document.querySelector(item.href))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -70,6 +71,7 @@ const Navbar = () => {
   }, [mobileOpen]);
 
   const handleClick = (e, target) => {
+    if (!target.startsWith("#")) return; // enlace normal a otra página
     e.preventDefault();
     setMobileOpen(false);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
