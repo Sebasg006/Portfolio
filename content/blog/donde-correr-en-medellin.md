@@ -2,15 +2,13 @@
 title: "Dónde correr en Medellín: 6 rutas para todos los niveles"
 description: "Seis lugares para correr en Medellín, del circuito plano de 1,6 km a la subida de Las Palmas, con horarios de ciclovía y consejos para elegir."
 date: 2026-12-29
-draft: true
-cover:
-coverAlt:
-pin:
+draft: false
+cover: /blog/img/6-rutas-medellin.png
+coverAlt: Ilustración de montañas con el texto 6 rutas, del plano a la loma
+pin: /blog/img/6-rutas-medellin-pin.png
 ---
 
 Medellín queda en un valle. Cerca del río se corre plano, y hacia las laderas casi todo es subida. Por eso, antes de elegir una ruta, decide qué quieres ese día: sumar kilómetros suaves, hacer velocidad o trabajar piernas en una loma.
-
-[[Tu turno: cuenta en dos o tres frases cuándo empezaste a correr y por qué corres en Medellín.]]
 
 ## Las 6 rutas en un vistazo
 
@@ -35,8 +33,6 @@ Los domingos, la ciclovía rodea por fuera la Unidad Deportiva Atanasio Girardot
 
 Una sesión sencilla para la pista: 10 minutos suaves, 6 vueltas rápidas con 2 minutos de descanso entre cada una y 10 minutos suaves para terminar.
 
-[[Tu turno: ¿has corrido aquí? Agrega una foto y tu mejor consejo.]]
-
 ## 3. Avenida del Río, para sumar kilómetros
 
 La ciclovía va por la Autopista Sur, desde Solla hasta Colcafé. Es la opción plana para una tirada larga.
@@ -48,8 +44,6 @@ También hay ciclovía nocturna del Río los martes y jueves. Está suspendida p
 El trayecto va desde Premium Plaza hasta La Frontera, por la avenida El Poblado. Vas a compartir la vía con bicicletas, patines y familias, así que tómalo como un trote tranquilo.
 
 También es buena zona para terminar con un café.
-
-[[Tu turno: ¿a qué café vas después de correr? Pon el nombre, qué pides y una foto.]]
 
 ## 5. Cerro El Volador, para lomas y naturaleza
 
@@ -77,8 +71,6 @@ El INDER tiene grupos de entrenamiento gratuitos, RunINDER, en el Atanasio Girar
 ## ¿Por cuál empezar?
 
 Si apenas arrancas, ve al Juan Pablo II y da dos vueltas suaves. Si ya corres 5 km, prueba la Avenida del Río un domingo. Deja Las Palmas para cuando quieras un reto.
-
-[[Tu turno: cierra con tu ruta favorita y por qué.]]
 
 ## Fuentes
 
